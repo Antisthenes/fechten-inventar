@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Tooling
+.coverage
+.pytest_cache/
+.ruff_cache/
+
+# Claude Code per-project data
+.claude/
