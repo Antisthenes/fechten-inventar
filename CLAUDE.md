@@ -21,9 +21,9 @@ uv run python manage.py runserver               # dev server
 uv run python manage.py makemigrations && uv run python manage.py migrate
 uv run python manage.py createsuperuser
 
-uv run python manage.py tailwind start          # watch-rebuild CSS (dev)
-uv run python manage.py tailwind build          # production CSS build
 uv run python manage.py tailwind install        # one-time: download standalone binary
+uv run python manage.py tailwind build          # required after fresh clone (output is gitignored)
+uv run python manage.py tailwind start          # watch-rebuild CSS (dev)
 
 uv run ruff check .                             # lint
 uv run ruff format .                            # format
