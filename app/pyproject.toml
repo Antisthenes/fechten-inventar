@@ -1,0 +1,41 @@
+[project]
+name = "fechten-inventar"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "django>=4.2",
+    "django-tailwind[reload]>=3.8",
+]
+
+[dependency-groups]
+dev = [
+    "cookiecutter>=2.7.1",
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "pytest-django>=4.8",
+    "pytest-playwright>=0.5",
+    "ruff>=0.4",
+]
+
+[tool.ruff]
+line-length = 92
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+ignore = ["E203"]
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "inventory.settings"
+pythonpath = ["."]
+addopts = "--cov=. --cov-report=term-missing"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+omit = ["*/migrations/*", "manage.py", "*/tests/*", "*/e2e/*"]
