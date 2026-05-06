@@ -23,3 +23,14 @@ def test_available_quantity_decreases_with_active_loans(item, user):
 
     Loan.objects.create(item=item, borrower=user)
     assert item.available_quantity == 1
+
+
+@pytest.mark.django_db
+def test_mark_returned_closes_loan(item, user):
+    loan = Loan.objects.create(item=item, borrower=user)
+    assert loan.is_active
+
+    loan.mark_returned()
+
+    assert loan.returned_at is not None
+    assert not loan.is_active
