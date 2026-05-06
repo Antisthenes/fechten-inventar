@@ -11,5 +11,8 @@ __pycache__/
 # Tailwind compiled output (run: uv run python manage.py tailwind build)
 app/theme/static/css/dist/
 
+# Compound Engineering machine-local config (example file is committed)
+.compound-engineering/*.local.yaml
+
 # Claude Code per-project data
 .claude/
