@@ -1,5 +1,6 @@
 from django.contrib.auth.models import AbstractUser
 from django.db import models
+from django.db.models import Q, UniqueConstraint
 from django.utils import timezone
 
 
@@ -26,27 +27,42 @@ class Item(models.Model):
         FAIR = "fair", "Akzeptabel"
         POOR = "poor", "Schlecht"
 
-    name = models.CharField(max_length=200)
     category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name="items")
     size = models.CharField(max_length=50, blank=True)
     condition = models.CharField(max_length=10, choices=Condition.choices, default=Condition.GOOD)
-    quantity = models.PositiveIntegerField(default=1)
     notes = models.TextField(blank=True)
 
     class Meta:
-        ordering = ["category", "name"]
+        ordering = ["category", "id"]
 
     def __str__(self):
-        size_str = f" ({self.size})" if self.size else ""
-        return f"{self.name}{size_str}"
+        canonical = self.aliases.filter(is_canonical=True).first()
+        if canonical is not None:
+            return canonical.code
+        return f"Item #{self.pk}"
 
-    @property
-    def active_loans_count(self):
-        return self.loans.filter(returned_at__isnull=True).count()
 
-    @property
-    def available_quantity(self):
-        return self.quantity - self.active_loans_count
+class Alias(models.Model):
+    item = models.ForeignKey(Item, on_delete=models.PROTECT, related_name="aliases")
+    code = models.CharField(max_length=64, unique=True)
+    is_canonical = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ["item", "-is_canonical", "code"]
+        constraints = [
+            UniqueConstraint(
+                fields=["item"],
+                condition=Q(is_canonical=True),
+                name="one_canonical_alias_per_item",
+            )
+        ]
+
+    def save(self, *args, **kwargs):
+        self.code = (self.code or "").strip().upper()
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.code
 
 
 class Loan(models.Model):

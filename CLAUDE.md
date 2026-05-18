@@ -48,8 +48,8 @@ Single Django project `inventory` with apps:
 Domain model invariants (see `items/models.py`):
 
 - `Loan.returned_at IS NULL` ⇔ loan is active. `Loan.mark_returned()` is the canonical way to close a loan.
-- `Item.available_quantity = quantity - active_loans_count`, where `active_loans_count` counts loans with `returned_at__isnull=True`. Use these properties; don't recompute inline.
-- `Item.category` and `Loan.item` / `Loan.borrower` are all `on_delete=PROTECT` — deletions are intentionally blocked when referenced.
+- Each `Item` row represents one physical piece (no `quantity`, no `name`). Identity lives in the `Alias` table: every `Item` has at least one `Alias` row, exactly one of which is `is_canonical=True`. `Alias.code` is stored uppercase + whitespace-stripped (enforced by `Alias.save()`) and is unique across the inventory. `Item.__str__` returns the canonical alias's `code`, falling back to `Item #<pk>` only if absent.
+- `Item.category`, `Loan.item`, `Loan.borrower`, and `Alias.item` are all `on_delete=PROTECT` — deletions are intentionally blocked when referenced.
 - `Item.Condition` uses German labels (`Neu`/`Gut`/`Akzeptabel`/`Schlecht`) with English codes.
 
 UI conventions:
@@ -60,4 +60,8 @@ UI conventions:
 
 ## State of the codebase
 
-Views are not yet implemented — `items/views.py` is empty but `items/urls.py` already imports `item_list`, `item_detail`, `loan_create`, `loan_list`, `loan_return`. Until those exist, `makemigrations` and `runserver` will fail at import time. First migration has not been run.
+Item identity v1 is in progress (plan: `docs/plans/2026-05-18-001-feat-item-identity-v1-plan.md`). After U1 has landed:
+
+- The squashed initial migration (`items/migrations/0001_initial.py`) carries the post-`v1` schema (`User`, `Category`, `Item` without `quantity`/`name`, `Loan`, `Alias`) and has been applied.
+- `items/views.py` still holds the original TODO stubs but no URL pattern points at them; `items/urls.py` is empty and is repopulated by U2/U3/U4 as the three new views land.
+- The lending check-in/check-out UX and the registration/login flow remain pending. `Loan` is unchanged; its views will land with the lending track. `LOGIN_URL` defaults to `/accounts/login/`, which currently 404s — `@login_required` on the v1 views (added in U2/U3/U4) intentionally fails closed.
