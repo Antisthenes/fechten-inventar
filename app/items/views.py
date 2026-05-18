@@ -1,7 +1,7 @@
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
 from django.http import HttpResponse
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import AliasFormSet, ItemForm
 from .models import Item
@@ -59,8 +59,16 @@ def item_create(request):
     )
 
 
-def item_detail_stub(request, pk):
-    return HttpResponse(f"Item {pk} placeholder")
+@login_required
+def item_detail(request, pk):
+    item = get_object_or_404(Item.objects.prefetch_related("aliases"), pk=pk)
+    aliases = list(item.aliases.all())
+    canonical = next((a for a in aliases if a.is_canonical), None)
+    return render(
+        request,
+        "items/item_detail.html",
+        {"item": item, "aliases": aliases, "canonical": canonical},
+    )
 
 
 def item_lookup_stub(request):
