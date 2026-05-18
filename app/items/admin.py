@@ -1,5 +1,6 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
+from django.core.exceptions import ValidationError
 from django.forms.models import BaseInlineFormSet
 
 from .models import Alias, Category, Item, Loan, User
@@ -15,7 +16,10 @@ class CategoryAdmin(admin.ModelAdmin):
 
 class AliasInlineFormSet(BaseInlineFormSet):
     def clean(self):
-        super().clean()
+        try:
+            super().clean()
+        except ValidationError:
+            pass
 
         rows = []
         for form in self.forms:

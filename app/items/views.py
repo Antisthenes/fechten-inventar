@@ -1,21 +1,67 @@
+from django.contrib.auth.decorators import login_required
+from django.db import transaction
 from django.http import HttpResponse
+from django.shortcuts import redirect, render
+
+from .forms import AliasFormSet, ItemForm
+from .models import Item
 
 
-def item_list(request):
-    return HttpResponse("TODO")
+@login_required
+def item_create(request):
+    if request.method == "POST":
+        if "_add_alias" in request.POST:
+            data = request.POST.copy()
+            total_key = "aliases-TOTAL_FORMS"
+            try:
+                total = int(data.get(total_key, "1"))
+            except ValueError:
+                total = 1
+            data[total_key] = str(total + 1)
+            item_form = ItemForm(data)
+            alias_formset = AliasFormSet(data, instance=Item())
+            return render(
+                request,
+                "items/item_create.html",
+                {
+                    "item_form": item_form,
+                    "alias_formset": alias_formset,
+                    "suppress_errors": True,
+                },
+            )
+
+        item_form = ItemForm(request.POST)
+        alias_formset = AliasFormSet(request.POST, instance=Item())
+        if item_form.is_valid() and alias_formset.is_valid():
+            with transaction.atomic():
+                item = item_form.save()
+                canonical_marked = False
+                for form in alias_formset.forms:
+                    cleaned = getattr(form, "cleaned_data", None) or {}
+                    code = (cleaned.get("code") or "").strip().upper()
+                    if not code:
+                        continue
+                    alias = form.save(commit=False)
+                    alias.item = item
+                    alias.code = code
+                    alias.is_canonical = not canonical_marked
+                    alias.save()
+                    canonical_marked = True
+            return redirect("item_detail", pk=item.pk)
+    else:
+        item_form = ItemForm()
+        alias_formset = AliasFormSet(instance=Item())
+
+    return render(
+        request,
+        "items/item_create.html",
+        {"item_form": item_form, "alias_formset": alias_formset},
+    )
 
 
-def item_detail(request, pk):
-    return HttpResponse("TODO")
+def item_detail_stub(request, pk):
+    return HttpResponse(f"Item {pk} placeholder")
 
 
-def loan_create(request, pk):
-    return HttpResponse("TODO")
-
-
-def loan_list(request):
-    return HttpResponse("TODO")
-
-
-def loan_return(request, pk):
-    return HttpResponse("TODO")
+def item_lookup_stub(request):
+    return HttpResponse("Lookup placeholder")

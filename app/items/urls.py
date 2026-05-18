@@ -1,4 +1,9 @@
-from django.urls import path  # noqa: F401
+from django.urls import path
 
-# URL patterns are added incrementally in U2/U3/U4 of the item-identity-v1 plan.
-urlpatterns = []
+from . import views
+
+urlpatterns = [
+    path("", views.item_lookup_stub, name="item_lookup"),
+    path("items/new/", views.item_create, name="item_create"),
+    path("items/<int:pk>/", views.item_detail_stub, name="item_detail"),
+]
