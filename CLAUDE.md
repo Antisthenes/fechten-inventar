@@ -65,3 +65,7 @@ Item identity v1 is in progress (plan: `docs/plans/2026-05-18-001-feat-item-iden
 - The squashed initial migration (`items/migrations/0001_initial.py`) carries the post-`v1` schema (`User`, `Category`, `Item` without `quantity`/`name`, `Loan`, `Alias`) and has been applied.
 - `items/views.py` still holds the original TODO stubs but no URL pattern points at them; `items/urls.py` is empty and is repopulated by U2/U3/U4 as the three new views land.
 - The lending check-in/check-out UX and the registration/login flow remain pending. `Loan` is unchanged; its views will land with the lending track. `LOGIN_URL` defaults to `/accounts/login/`, which currently 404s — `@login_required` on the v1 views (added in U2/U3/U4) intentionally fails closed.
+
+## Documented learnings
+
+`docs/solutions/` — documented solutions and patterns from prior work, organized by category (e.g. `design-patterns/`, `runtime-errors/`) with YAML frontmatter (`module`, `tags`, `problem_type`). Relevant when implementing or debugging in documented areas.
