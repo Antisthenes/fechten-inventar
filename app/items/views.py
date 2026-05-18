@@ -1,10 +1,9 @@
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
-from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 
-from .forms import AliasFormSet, ItemForm
-from .models import Item
+from .forms import AliasFormSet, AliasLookupForm, ItemForm
+from .models import Alias, Item
 
 
 @login_required
@@ -71,5 +70,34 @@ def item_detail(request, pk):
     )
 
 
-def item_lookup_stub(request):
-    return HttpResponse("Lookup placeholder")
+@login_required
+def item_lookup(request):
+    if "code" not in request.GET:
+        return render(
+            request,
+            "items/item_lookup.html",
+            {"form": AliasLookupForm(), "not_found": False, "empty_submission": False},
+        )
+
+    form = AliasLookupForm(request.GET)
+    raw = request.GET.get("code", "")
+    normalized = raw.strip().upper()
+
+    if not normalized:
+        return render(
+            request,
+            "items/item_lookup.html",
+            {"form": form, "not_found": False, "empty_submission": True},
+        )
+
+    hit = (
+        Alias.objects.filter(code=normalized).select_related("item").first()
+    )
+    if hit is not None:
+        return redirect("item_detail", pk=hit.item.pk)
+
+    return render(
+        request,
+        "items/item_lookup.html",
+        {"form": form, "not_found": True, "empty_submission": False},
+    )

@@ -87,3 +87,13 @@ AliasFormSet = inlineformset_factory(
     can_delete=False,
     widgets={"code": forms.TextInput(attrs={"class": INPUT_CLASSES})},
 )
+
+
+class AliasLookupForm(forms.Form):
+    code = forms.CharField(
+        max_length=64,
+        label="Code",
+        widget=forms.TextInput(
+            attrs={"class": INPUT_CLASSES, "autofocus": "autofocus"}
+        ),
+    )
