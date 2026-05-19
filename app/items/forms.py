@@ -1,4 +1,5 @@
 from django import forms
+from django.contrib.auth.forms import AuthenticationForm
 from django.core.exceptions import ValidationError
 from django.forms.models import BaseInlineFormSet, inlineformset_factory
 
@@ -87,6 +88,22 @@ AliasFormSet = inlineformset_factory(
     can_delete=False,
     widgets={"code": forms.TextInput(attrs={"class": INPUT_CLASSES})},
 )
+
+
+class EmailAuthenticationForm(AuthenticationForm):
+    error_messages = {
+        **AuthenticationForm.error_messages,
+        "invalid_login": (
+            "Please enter a correct E-Mail and password. "
+            "Note that both fields may be case-sensitive."
+        ),
+    }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["username"].label = "E-Mail"
+        self.fields["username"].widget.attrs["class"] = INPUT_CLASSES
+        self.fields["password"].widget.attrs["class"] = INPUT_CLASSES
 
 
 class AliasLookupForm(forms.Form):
