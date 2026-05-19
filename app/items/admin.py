@@ -5,7 +5,22 @@ from django.forms.models import BaseInlineFormSet
 
 from .models import Alias, Category, Item, Loan, User
 
-admin.site.register(User, UserAdmin)
+
+@admin.register(User)
+class CustomUserAdmin(UserAdmin):
+    # Convention: when adding a user via this admin, set username to the
+    # user's email. The public signup flow auto-syncs them; admin-created
+    # users (e.g. first-deploy bootstrap) are not auto-synced.
+    list_display = (
+        "email",
+        "first_name",
+        "last_name",
+        "is_active",
+        "is_staff",
+        "date_joined",
+    )
+    list_filter = ("is_active", "is_staff", "is_superuser", "groups")
+    ordering = ("-date_joined",)
 
 
 @admin.register(Category)
