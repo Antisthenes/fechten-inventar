@@ -7,7 +7,9 @@ from items.models import Alias, Category, Item, User
 
 @pytest.fixture
 def user(db):
-    return User.objects.create_user(username="member", password="pw")
+    return User.objects.create_user(
+        username="member", email="member@example.com", password="pw"
+    )
 
 
 @pytest.fixture
