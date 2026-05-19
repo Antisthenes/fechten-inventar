@@ -8,7 +8,9 @@ from items.models import Alias, Category, Item, Loan, User
 
 @pytest.fixture
 def user(db):
-    return User.objects.create_user(username="tester", password="pass")
+    return User.objects.create_user(
+        username="tester", email="tester@example.com", password="pass"
+    )
 
 
 @pytest.fixture
@@ -71,7 +73,9 @@ def test_admin_inline_collision_renders_form_error_not_500(category):
     existing = Item.objects.create(category=category)
     Alias.objects.create(item=existing, code="96/3", is_canonical=True)
 
-    superuser = User.objects.create_superuser(username="admin", password="pw")
+    superuser = User.objects.create_superuser(
+        username="admin", email="admin@example.com", password="pw"
+    )
     client = Client()
     client.force_login(superuser)
 

@@ -13,7 +13,9 @@ def category(db):
 
 @pytest.fixture
 def user(db):
-    return User.objects.create_user(username="member", password="pw")
+    return User.objects.create_user(
+        username="member", email="member@example.com", password="pw"
+    )
 
 
 def _formset_payload(category, codes):
