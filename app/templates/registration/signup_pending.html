@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Konto wird geprüft{% endblock %}
+
+{% block content %}
+  <h1 class="text-2xl font-semibold mb-6">Konto wird geprüft</h1>
+
+  <p class="mb-6">
+    Vielen Dank für deine Registrierung. Eine Vereinsadministratorin oder ein
+    Vereinsadministrator prüft dein Konto und schaltet es frei. Sobald das
+    geschehen ist, kannst du dich anmelden.
+  </p>
+
+  <p class="text-sm">
+    <a href="{% url 'login' %}" class="text-blue-600 hover:underline">Bereits freigeschaltet? Zur Anmeldung</a>
+  </p>
+{% endblock %}

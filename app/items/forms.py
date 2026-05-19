@@ -1,9 +1,9 @@
 from django import forms
-from django.contrib.auth.forms import AuthenticationForm
+from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.core.exceptions import ValidationError
 from django.forms.models import BaseInlineFormSet, inlineformset_factory
 
-from .models import Alias, Item
+from .models import Alias, Item, User
 
 INPUT_CLASSES = (
     "block w-full rounded border border-gray-300 px-3 py-2 "
@@ -88,6 +88,35 @@ AliasFormSet = inlineformset_factory(
     can_delete=False,
     widgets={"code": forms.TextInput(attrs={"class": INPUT_CLASSES})},
 )
+
+
+class SignupForm(UserCreationForm):
+    class Meta:
+        model = User
+        fields = ("email", "first_name", "last_name")
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for name in ("email", "first_name", "last_name"):
+            self.fields[name].required = True
+        self.fields["email"].label = "E-Mail"
+        self.fields["first_name"].label = "Vorname"
+        self.fields["last_name"].label = "Nachname"
+        self.fields["password1"].label = "Passwort"
+        self.fields["password2"].label = "Passwort (Wiederholung)"
+        for field in self.fields.values():
+            field.widget.attrs["class"] = INPUT_CLASSES
+
+    def clean_email(self):
+        return self.cleaned_data["email"].strip().lower()
+
+    def save(self, commit=True):
+        user = super().save(commit=False)
+        user.username = user.email[:150]
+        user.is_active = False
+        if commit:
+            user.save()
+        return user
 
 
 class EmailAuthenticationForm(AuthenticationForm):
