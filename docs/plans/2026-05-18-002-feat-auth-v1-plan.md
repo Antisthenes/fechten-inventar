@@ -1,7 +1,7 @@
 ---
 title: "feat: Authentication v1 (signup + admin approval, no email)"
 type: feat
-status: active
+status: completed
 date: 2026-05-18
 origin: docs/brainstorms/auth-v1-requirements.md
 ---
