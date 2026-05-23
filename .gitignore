@@ -16,3 +16,6 @@ app/theme/static/css/dist/
 
 # Claude Code per-project data
 .claude/
+
+# Local design-verification screenshots (regenerated on demand)
+.screenshots/

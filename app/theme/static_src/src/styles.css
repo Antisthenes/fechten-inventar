@@ -172,4 +172,29 @@
     color: var(--color-gray-900);
     border-top-color: var(--color-gray-900);
   }
+
+  /* Sticky-action zone — child templates fill the {% block sticky_action %}
+     slot with a .fi-sticky-action element. When the block is not overridden,
+     the element is absent and main's bottom padding stays at the tab-bar
+     baseline (the :has() rule above kicks in only when the element exists). */
+  .fi-sticky-action {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom));
+    background: white;
+    border-top: 2px solid var(--color-gray-200);
+    z-index: 25;
+  }
+  .fi-sticky-action-inner {
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 12px 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: stretch;
+  }
+  .fi-sticky-action-inner > * {
+    flex: 1;
+  }
 }

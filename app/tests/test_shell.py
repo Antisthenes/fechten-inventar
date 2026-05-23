@@ -104,3 +104,67 @@ def test_active_tab_uses_aria_current_on_item_create(client, user):
     body = response.content.decode()
     assert _tab_with_aria_current(body, "Hinzufügen")
     assert not _tab_with_aria_current(body, "Suchen")
+
+
+# --- Sticky-action slot (U5) ----------------------------------------------
+#
+# Child templates fill {% block sticky_action %} with one .fi-sticky-action
+# element containing a hero CTA. When the block is not overridden, no
+# .fi-sticky-action element renders. Tested by rendering inline templates
+# through the configured engine so we don't need a dedicated test view.
+
+from django.template import engines  # noqa: E402
+from django.test import RequestFactory  # noqa: E402
+
+
+def _render(template_string, user):
+    request = RequestFactory().get("/")
+    request.user = user
+    template = engines["django"].from_string(template_string)
+    return template.render({"request": request, "user": user}, request=request)
+
+
+@pytest.mark.django_db
+def test_sticky_action_slot_filled_renders_element(user):
+    rendered = _render(
+        """{% extends "base.html" %}
+        {% block sticky_action %}
+          <div class="fi-sticky-action">
+            <div class="fi-sticky-action-inner">
+              <button type="submit">Hero CTA</button>
+            </div>
+          </div>
+        {% endblock %}""",
+        user,
+    )
+    assert 'class="fi-sticky-action"' in rendered
+    assert "Hero CTA" in rendered
+
+
+@pytest.mark.django_db
+def test_sticky_action_slot_empty_renders_no_element(user):
+    # A child template that does not override the block.
+    rendered = _render(
+        """{% extends "base.html" %}
+        {% block content %}<p>Just content</p>{% endblock %}""",
+        user,
+    )
+    assert "fi-sticky-action" not in rendered
+
+
+@pytest.mark.django_db
+def test_sticky_action_zone_sits_between_main_and_tabbar(user):
+    # Structural ordering: <main> then sticky-action element then <nav class="fi-tabbar">.
+    # This guarantees the fixed-position element lives in the document where
+    # the :has() reservation rule can see it as a sibling of main.
+    rendered = _render(
+        """{% extends "base.html" %}
+        {% block sticky_action %}
+          <div class="fi-sticky-action">x</div>
+        {% endblock %}""",
+        user,
+    )
+    main_idx = rendered.index("</main>")
+    sticky_idx = rendered.index('class="fi-sticky-action"')
+    tabbar_idx = rendered.index('class="fi-tabbar"')
+    assert main_idx < sticky_idx < tabbar_idx

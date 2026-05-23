@@ -28,6 +28,14 @@
       {% block content %}{% endblock %}
     </main>
 
+    {% comment %}
+      Sticky-action slot. Child templates fill this with a single
+      <div class="fi-sticky-action"><div class="fi-sticky-action-inner">...
+      containing one hero CTA. When the block is empty, no element is
+      rendered and main's bottom padding stays at the tab-bar baseline.
+    {% endcomment %}
+    {% block sticky_action %}{% endblock %}
+
     {% if user.is_authenticated %}
       {% with active=request.resolver_match.url_name %}
         <nav class="fi-tabbar" aria-label="Hauptnavigation">
