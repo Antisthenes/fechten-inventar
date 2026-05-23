@@ -55,7 +55,7 @@ Domain model invariants (see `items/models.py`):
 UI conventions:
 
 - **Django templates** (not Jinja2). Project-level templates go in `app/templates/` (e.g. `registration/login.html`, `base.html`); per-app templates in `app/<app>/templates/<app>/`.
-- **HTMX** is loaded via CDN from `base.html`; prefer inline partial templates over JS. There is no JS build step.
+- **HTMX** is vendored via `django-htmx` and served from `/static/django_htmx/htmx.min.js` (no CDN). `base.html` renders it via `{% htmx_script %}`. `HtmxMiddleware` is wired up, so views can branch on `request.htmx` and use the `django_htmx.http` helpers (`trigger_client_event`, `retarget`, …) instead of sniffing `HX-Request` by hand. Prefer inline partial templates over JS; there is no JS build step. **Never load JS/CSS/fonts from a CDN** — vendor everything into the project.
 - **Tailwind CSS v4** via `django-tailwind`. Use utility classes in templates; restart `tailwind start` if new template paths don't get scanned.
 
 ## State of the codebase
