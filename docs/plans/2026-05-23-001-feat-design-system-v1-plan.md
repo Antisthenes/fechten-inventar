@@ -1,12 +1,14 @@
 ---
 title: "feat: Design System v1 (mobile-first gym ergonomics)"
 type: feat
-status: active
+status: paused-after-phase-1
 date: 2026-05-23
 origin: docs/design/2026-05-19-claude-design-bundle/
 ---
 
 # feat: Design System v1 (mobile-first gym ergonomics)
+
+> **Status (2026-05-23):** Phase 1 shipped on branch `feat/design-tokens` — U1–U9 landed (tokens, Material/Gegenstand wording, mobile shell with top app bar + bottom tab bar + sticky-action slot, restyled auth / lookup / create / detail screens, condition-badge template tag). T4 (custom category SVGs), T5 (`LoanSession` model + Verleih screens), and T6 (four-eyes Rückgabe) are **deferred** and will resume here when picked up again — no split plan, the pause point was already anticipated in Phased Delivery.
 
 ## Summary
 
