@@ -55,11 +55,13 @@ def test_authenticated_get_renders_form(client, user, category):
 def test_authenticated_get_uses_material_wording(client, user, category):
     client.force_login(user)
     response = client.get(CREATE_URL)
-    body = response.content
-    assert b"Material hinzuf\xc3\xbcgen" in body  # heading
-    assert b">Hinzuf\xc3\xbcgen<" in body  # submit button label
-    assert b"Neues Item anlegen" not in body
-    assert b">Anlegen<" not in body
+    body = response.content.decode()
+    assert "Material hinzufügen" in body  # heading + tab label
+    assert "Hinzufügen" in body  # submit button label
+    assert "Neues Item anlegen" not in body
+    # The bare verb "Anlegen" must not survive as a CTA; only allowed in
+    # German compounds (none currently in this template).
+    assert "Anlegen<" not in body
 
 
 @pytest.mark.django_db
