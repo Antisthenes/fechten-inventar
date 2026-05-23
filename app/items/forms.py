@@ -24,6 +24,12 @@ class ItemForm(forms.ModelForm):
     class Meta:
         model = Item
         fields = ["category", "size", "condition", "notes"]
+        labels = {
+            "category": "Kategorie",
+            "size": "Größe",
+            "condition": "Zustand",
+            "notes": "Notizen",
+        }
         widgets = {
             "category": forms.Select(attrs={"class": INPUT_CLASSES}),
             "size": forms.TextInput(attrs={"class": INPUT_CLASSES}),

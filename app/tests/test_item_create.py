@@ -65,6 +65,34 @@ def test_authenticated_get_uses_material_wording(client, user, category):
 
 
 @pytest.mark.django_db
+def test_sticky_submit_button_targets_form_via_form_attribute(client, user, category):
+    """U8: the primary submit button lives in the sticky-action zone outside
+    the <form> tag, wired back via the HTML5 form="<id>" attribute."""
+    client.force_login(user)
+    response = client.get(CREATE_URL)
+    body = response.content.decode()
+    # The form must have a stable id the sticky button can target.
+    assert 'id="item-create-form"' in body
+    # The hero "Hinzufügen" submit button must declare form="item-create-form".
+    # Locate the sticky-action region so we don't pick up a different button.
+    sticky_start = body.index('class="fi-sticky-action"')
+    sticky_region = body[sticky_start : sticky_start + 600]
+    assert 'form="item-create-form"' in sticky_region
+    assert "Hinzufügen" in sticky_region
+
+
+@pytest.mark.django_db
+def test_form_uses_german_field_labels(client, user, category):
+    client.force_login(user)
+    response = client.get(CREATE_URL)
+    body = response.content.decode()
+    for label in ("Kategorie", "Größe", "Zustand", "Notizen"):
+        assert label in body, f"missing German label: {label}"
+    for english in ("Category", "Size", "Notes"):
+        assert english not in body, f"residual English label: {english}"
+
+
+@pytest.mark.django_db
 def test_post_single_alias_creates_item_and_redirects(client, user, category):
     client.force_login(user)
     response = client.post(CREATE_URL, _formset_payload(category, ["ABC-1"]))
