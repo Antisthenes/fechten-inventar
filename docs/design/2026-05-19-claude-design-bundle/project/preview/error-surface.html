@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css">
+<style>
+  .form-error {
+    background:#fef2f2;
+    border: 1px solid #fca5a5;
+    color: #b91c1c;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+  .inline-error { color:#dc2626; font-size:12px; margin-top: 4px; }
+  .field-label { font-size: 14px; font-weight: 500; color:#111827; }
+  .input { font: inherit; font-size:14px; padding: 7px 12px; border:1px solid #dc2626; border-radius:4px; background:white; width: 100%; box-sizing:border-box; outline:none; }
+  .stack { display:flex; flex-direction:column; gap:8px; }
+</style></head>
+<body>
+<div class="card">
+  <div class="form-error">Please enter a correct E-Mail and password. Note that both fields may be case-sensitive.</div>
+  <div class="stack">
+    <label class="field-label">Hauptbezeichnung *</label>
+    <input class="input" value="w-12">
+    <div class="inline-error">'W-12' ist bereits ein Code für Florett W-12.</div>
+  </div>
+  <div class="token-label">Two error surfaces in source: a form-level red panel and an inline red helper below the field.</div>
+</div>
+</body></html>

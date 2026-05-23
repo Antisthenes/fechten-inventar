@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css">
+<style>
+  body { background: #f9fafb; }
+  .card { padding: 18px 22px; gap: 14px; }
+  .stage {
+    display: flex; flex-direction: column; gap: 0;
+    background: white; border: 2px solid #e5e7eb; border-radius: 10px;
+    overflow: hidden; position: relative;
+    width: 380px; max-width: 100%;
+  }
+  .head { padding: 10px 14px; border-bottom: 2px solid #e5e7eb; display: flex; align-items: center; justify-content: space-between; }
+  .brand { font-weight: 700; font-size: 17px; }
+  .avatar { width: 36px; height: 36px; border-radius: 999px; background: #0e5260; color: white; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; }
+  .content {
+    padding: 16px 16px 0;
+    height: 290px;
+    overflow: hidden;
+    position: relative;
+  }
+  .content::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 40px;
+    background: linear-gradient(to bottom, transparent, white);
+  }
+  .h1 { font-size: 22px; font-weight: 800; margin: 0 0 12px; }
+  .item {
+    border: 2px solid #e5e7eb; border-radius: 6px; padding: 12px 14px;
+    display: grid; grid-template-columns: auto 1fr; gap: 14px;
+    align-items: center; margin-bottom: 8px;
+  }
+  .code { font-family: ui-monospace, monospace; font-weight: 700; font-size: 15px; }
+  .ic svg { width: 24px; height: 24px; stroke: #111827; }
+  .sticky {
+    border-top: 2px solid #e5e7eb;
+    padding: 12px 14px;
+    background: white;
+  }
+  .btn-hero {
+    width: 100%; min-height: 56px; background: #0e5260; color: white;
+    border: 0; border-radius: 6px; font-weight: 800; font-size: 17px;
+    font-family: inherit; cursor: pointer; letter-spacing: 0.005em;
+  }
+  .tabbar { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid #e5e7eb; }
+  .tab { border: 0; background: transparent; border-top: 3px solid transparent; padding: 8px 4px 10px; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 64px; color: #6b7280; }
+  .tab.is-active { color: #111827; border-top-color: #111827; }
+  .tab svg { width: 22px; height: 22px; }
+  .tab .lbl { font-size: 11px; font-weight: 800; }
+  .row { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+</style></head>
+<body>
+<div class="card">
+  <div class="row">
+    <div class="stage">
+      <div class="head"><span class="brand">Fechten-Inventar</span><span class="avatar">ML</span></div>
+      <div class="content">
+        <h1 class="h1">Rückgabe prüfen</h1>
+        <div class="item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6 L 9 5 L 12 8 L 15 5 L 19 6 L 20 11 L 17 11 L 17 19 L 7 19 L 7 11 L 4 11 Z"/></svg></span><span class="code">J-96/3</span></div>
+        <div class="item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4 H 18 L 17 13 L 15 20 L 12 20 L 12 13 L 11 13 L 11 20 L 8 20 L 7 13 Z"/></svg></span><span class="code">H-96/3</span></div>
+        <div class="item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5 L 17 5 L 19 11 L 17 19 L 7 19 L 5 11 Z"/></svg></span><span class="code">P-96/3</span></div>
+      </div>
+      <div class="sticky">
+        <button class="btn-hero">Rückgabe bestätigen (3/3)</button>
+      </div>
+      <div class="tabbar">
+        <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="16" y1="16" x2="21" y2="21"/></svg><span class="lbl">Suchen</span></button>
+        <button class="tab is-active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9 L 8 5 L 8 8 H 18 V 10 H 8 V 13 Z"/><path d="M20 15 L 16 19 L 16 16 H 6 V 14 H 16 V 11 Z"/></svg><span class="lbl">Verleih</span></button>
+        <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span class="lbl">Hinzufügen</span></button>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:8px; font-size: 13px; color:#374151; max-width: 240px;">
+      <div><strong>Sticky-Aktion:</strong> Haupt-CTA bleibt am Daumen, egal wie weit gescrollt</div>
+      <div><strong>Inhalt scrollt</strong> dahinter; oben mit Hairline-Border getrennt</div>
+      <div><strong>Lage:</strong> sitzt oberhalb der Tab-Bar, beide respektieren Safe-Area</div>
+    </div>
+  </div>
+</div>
+</body></html>

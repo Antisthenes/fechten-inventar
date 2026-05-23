@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css">
+<style>
+  body { background: #f9fafb; }
+  .card { background: transparent; padding: 16px 22px; gap: 14px; }
+  .banner {
+    background: #ecf6f7; border: 2px solid #0e5260;
+    border-left-width: 8px;
+    border-radius: 6px;
+    padding: 14px 16px;
+  }
+  .banner-text { font-size: 15px; line-height: 1.35; color: #111827; }
+  .banner-text strong { font-weight: 700; }
+
+  .list { display: flex; flex-direction: column; gap: 8px; }
+  .row {
+    display: grid; grid-template-columns: auto auto 1fr; gap: 14px; align-items: center;
+    border: 2px solid #e5e7eb; border-radius: 6px; padding: 12px 14px;
+    background: white; min-height: 60px;
+  }
+  .row.is-checked { background: #111827; color: white; border-color: #111827; }
+  .checkbox {
+    width: 26px; height: 26px; border-radius: 5px; border: 2px solid currentColor;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 800; line-height: 1;
+  }
+  .row.is-checked .checkbox { background: white; color: #111827; }
+  .ic { width: 24px; height: 24px; color: currentColor; }
+  .meta { display:flex; flex-direction: column; gap: 1px; }
+  .code { font-family: ui-monospace, monospace; font-weight: 800; font-size: 16px; }
+  .cat { font-size: 12px; opacity: 0.7; font-weight: 600; }
+
+  .btn-hero {
+    min-height: 64px; padding: 0 24px; background: #0e5260; color: white;
+    border:0; border-radius: 6px; font-weight: 800; font-size: 17px; font-family: inherit;
+    letter-spacing: 0.005em; align-self: stretch;
+  }
+</style></head>
+<body>
+<div class="card">
+  <div class="banner">
+    <div class="banner-text">
+      <strong>Vier-Augen-Prinzip.</strong> Du bestätigst als zweite Person die Rückgabe von <strong>Jonas Becker</strong>. Dein Name wird im Log mit aufgeführt.
+    </div>
+  </div>
+  <div class="list">
+    <div class="row is-checked">
+      <span class="checkbox">✓</span>
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6 L 9 5 L 12 8 L 15 5 L 19 6 L 20 11 L 17 11 L 17 19 L 7 19 L 7 11 L 4 11 Z"/></svg>
+      <div class="meta"><span class="code">J-96/3</span><span class="cat">Jacke · 96/3</span></div>
+    </div>
+    <div class="row is-checked">
+      <span class="checkbox">✓</span>
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4 H 18 L 17 13 L 15 20 L 12 20 L 12 13 L 11 13 L 11 20 L 8 20 L 7 13 Z"/></svg>
+      <div class="meta"><span class="code">H-96/3</span><span class="cat">Hose · 96/3</span></div>
+    </div>
+    <div class="row">
+      <span class="checkbox"></span>
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5 L 17 5 L 19 11 L 17 19 L 7 19 L 5 11 Z"/></svg>
+      <div class="meta"><span class="code">P-96/3</span><span class="cat">Plastron · M — bleibt offen</span></div>
+    </div>
+  </div>
+  <button class="btn-hero">Rückgabe bestätigen (2/3)</button>
+  <div class="token-label">Borrower kann nicht selbst bestätigen — Button bleibt deaktiviert. Teilrückgaben sind erlaubt; ungehakte Materialien bleiben offen.</div>
+</div>
+</body></html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css">
+<style>
+  .row { display:flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .badge { display:inline-flex; align-items:center; gap:6px; font-weight: 700; padding: 4px 12px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .sm { font-size: 13px; }
+  .lg { font-size: 16px; padding: 8px 16px; }
+  .badge.neu { background:#dcfce7; color:#15803d; }
+  .badge.gut { background:#d1fae5; color:#166534; }
+  .badge.akz { background:#fef3c7; color:#a16207; }
+  .badge.sch { background:#fee2e2; color:#b91c1c; }
+  .dot { width: 8px; height: 8px; border-radius: 999px; background: currentColor; }
+  .group { display:flex; flex-direction:column; gap: 12px; }
+  .lbl { font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: #6b7280; font-weight: 700; }
+</style></head>
+<body>
+<div class="card">
+  <div class="group">
+    <div class="lbl">Default — used wherever Zustand is shown</div>
+    <div class="row">
+      <span class="badge sm neu"><span class="dot"></span> Neu</span>
+      <span class="badge sm gut"><span class="dot"></span> Gut</span>
+      <span class="badge sm akz"><span class="dot"></span> Akzeptabel</span>
+      <span class="badge sm sch"><span class="dot"></span> Schlecht</span>
+    </div>
+  </div>
+  <div class="group">
+    <div class="lbl">Large — item detail view</div>
+    <div class="row">
+      <span class="badge lg gut"><span class="dot"></span> Gut</span>
+      <span class="badge lg sch"><span class="dot"></span> Schlecht</span>
+    </div>
+  </div>
+</div>
+</body></html>

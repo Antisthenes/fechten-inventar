@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css">
+<style>
+  body { background: #f9fafb; }
+  .card { background:transparent; padding: 20px 22px; gap: 16px; }
+  .h1 { font-size: 20px; font-weight: 600; color:#111827; margin: 0; }
+  form { display:flex; flex-direction:column; gap: 16px; }
+  .field { display:flex; flex-direction:column; gap: 4px; }
+  label { font-size: 14px; font-weight: 500; color: #111827; }
+  .input { font: inherit; font-size: 14px; padding: 7px 12px; border:1px solid #d1d5db; border-radius:4px; background:white; outline:none; }
+  .btn { background:#0e5260; color:white; border:0; padding: 8px 16px; border-radius:4px; font-size:14px; font-weight:500; align-self: flex-start; font-family: inherit; cursor: pointer; }
+  .link { color:#0a3f4b; font-size: 14px; text-decoration:none; }
+</style></head>
+<body>
+<div class="card">
+  <h1 class="h1">Anmelden</h1>
+  <form>
+    <div class="field">
+      <label>E-Mail *</label>
+      <input class="input" value="mara@uni-goettingen.de">
+    </div>
+    <div class="field">
+      <label>Passwort *</label>
+      <input class="input" type="password" value="••••••••">
+    </div>
+    <button class="btn" type="button">Anmelden</button>
+    <a class="link" href="#">Noch kein Konto? Registrieren</a>
+  </form>
+</div>
+</body></html>

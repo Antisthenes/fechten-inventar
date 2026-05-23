@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css">
+<style>
+  .group { display:flex; gap: 20px; align-items: flex-end; }
+  .step { display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .step .block { background:#dbeafe; border: 1px solid #93c5fd; }
+  .step .lbl { font-family: ui-monospace, monospace; font-size: 10px; color: #6b7280; }
+  .radii { display:flex; gap: 18px; align-items: center; }
+  .radius-demo { width: 56px; height: 56px; background:#e5e7eb; border: 1px solid #d1d5db; display:flex; align-items:center; justify-content:center; font-family: ui-monospace, monospace; font-size: 10px; color: #4b5563; }
+  .section { display:flex; flex-direction:column; gap:8px; }
+  .section-title { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #6b7280; font-weight: 500; }
+</style></head>
+<body>
+<div class="card">
+  <div class="section">
+    <div class="section-title">Spacing scale</div>
+    <div class="group">
+      <div class="step"><div class="block" style="width:4px; height:24px"></div><div class="lbl">1 · 4</div></div>
+      <div class="step"><div class="block" style="width:8px; height:24px"></div><div class="lbl">2 · 8</div></div>
+      <div class="step"><div class="block" style="width:12px; height:24px"></div><div class="lbl">3 · 12</div></div>
+      <div class="step"><div class="block" style="width:16px; height:24px"></div><div class="lbl">4 · 16</div></div>
+      <div class="step"><div class="block" style="width:24px; height:24px"></div><div class="lbl">6 · 24</div></div>
+      <div class="step"><div class="block" style="width:32px; height:24px"></div><div class="lbl">8 · 32</div></div>
+    </div>
+  </div>
+  <div class="section" style="margin-top:6px">
+    <div class="section-title">Radius</div>
+    <div class="radii">
+      <div class="radius-demo" style="border-radius:0">0</div>
+      <div class="radius-demo" style="border-radius:4px">sm · 4</div>
+      <div class="radius-demo" style="border-radius:6px">md · 6</div>
+      <div class="radius-demo" style="border-radius:8px">lg · 8</div>
+      <div class="radius-demo" style="border-radius:999px">pill</div>
+      <div class="token-label" style="margin-left:auto">Source uses <code>sm</code> almost exclusively.</div>
+    </div>
+  </div>
+</div>
+</body></html>

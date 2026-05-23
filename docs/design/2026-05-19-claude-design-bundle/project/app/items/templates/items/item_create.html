@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Neues Item anlegen{% endblock %}
+
+{% block content %}
+  <h1 class="text-2xl font-semibold mb-6">Neues Item anlegen</h1>
+
+  <form method="post" class="space-y-6" novalidate>
+    {% csrf_token %}
+
+    {% if item_form.non_field_errors and not suppress_errors %}
+      <div class="rounded border border-red-300 bg-red-50 px-3 py-2 text-red-700">
+        {{ item_form.non_field_errors }}
+      </div>
+    {% endif %}
+
+    <div class="space-y-4">
+      {% for field in item_form %}
+        <div>
+          <label for="{{ field.id_for_label }}" class="block text-sm font-medium mb-1">
+            {{ field.label }}{% if field.field.required %} *{% endif %}
+          </label>
+          {{ field }}
+          {% if field.errors and not suppress_errors %}
+            <p class="mt-1 text-sm text-red-600">{{ field.errors|join:" " }}</p>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+
+    <fieldset class="space-y-3">
+      <legend class="text-sm font-medium">Codes</legend>
+
+      {{ alias_formset.management_form }}
+
+      {% if alias_formset.non_form_errors and not suppress_errors %}
+        <div class="rounded border border-red-300 bg-red-50 px-3 py-2 text-red-700">
+          {{ alias_formset.non_form_errors }}
+        </div>
+      {% endif %}
+
+      {% for form in alias_formset %}
+        <div class="space-y-1">
+          <label for="{{ form.code.id_for_label }}" class="block text-sm font-medium">
+            {% if forloop.first %}Hauptbezeichnung{% else %}Weiterer Code{% endif %}
+          </label>
+          {{ form.code }}
+          {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+          {% if form.code.errors and not suppress_errors %}
+            <p class="mt-1 text-sm text-red-600">{{ form.code.errors|join:" " }}</p>
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      <button type="submit" name="_add_alias" value="1"
+              class="text-sm text-blue-600 hover:underline">
+        + Weiteren Code hinzufügen
+      </button>
+    </fieldset>
+
+    <div>
+      <button type="submit"
+              class="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">
+        Anlegen
+      </button>
+    </div>
+  </form>
+{% endblock %}

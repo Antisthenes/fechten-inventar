@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css">
+<style>
+  .row { display:flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .pill { display:inline-flex; align-items:center; gap:6px; font-size: 13px; padding: 4px 12px; border-radius: 999px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+  .pill.active   { background:#cfe7ea; color:#0a3f4b; }
+  .pill.returned { background:#f3f4f6; color:#4b5563; }
+  .pill.overdue  { background:#fee2e2; color:#b91c1c; }
+  .group { display:flex; flex-direction:column; gap: 8px; }
+  .lbl { font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color:#6b7280; font-weight: 700; }
+  .loan-row {
+    background: white; border: 2px solid #e5e7eb; border-radius: 6px;
+    padding: 14px 16px; display: grid;
+    grid-template-columns: 1fr auto; gap: 12px; align-items: center;
+  }
+  .code { font-family: ui-monospace, monospace; font-weight: 700; font-size: 18px; }
+  .who { font-size: 13px; color: #6b7280; font-weight: 500; margin-top: 2px; }
+  .stack { display:flex; flex-direction:column; }
+</style></head>
+<body>
+<div class="card">
+  <div class="group">
+    <div class="lbl">State pills</div>
+    <div class="row">
+      <span class="pill active">Ausgeliehen</span>
+      <span class="pill overdue">Überfällig</span>
+      <span class="pill returned">Zurück</span>
+    </div>
+  </div>
+  <div class="group">
+    <div class="lbl">Loan row</div>
+    <div class="loan-row">
+      <div class="stack">
+        <span class="code">M-04</span>
+        <span class="who">Sophie Adler · seit 27. Apr</span>
+      </div>
+      <span class="pill overdue">Überfällig</span>
+    </div>
+  </div>
+</div>
+</body></html>

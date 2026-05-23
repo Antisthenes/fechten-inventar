@@ -1,0 +1,297 @@
+/* ============================================================
+   Fechten-Inventar — Colors & Type
+   ============================================================
+   The product is a Django + Tailwind v4 webapp. These tokens
+   mirror the Tailwind defaults the app actually uses today
+   (see app/templates/*.html and app/items/forms.py — every
+   color is `gray-*`, `blue-600`, or `red-*`). The semantic
+   layer at the bottom maps those to UI roles.
+   ============================================================ */
+
+:root {
+  /* ---------- Palette: neutrals (Tailwind `gray`) ------------ */
+  --gray-50:  #f9fafb;   /* page background */
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;   /* hairline borders */
+  --gray-300: #d1d5db;   /* input borders */
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;   /* secondary label text */
+  --gray-700: #374151;   /* body in dim contexts */
+  --gray-800: #1f2937;
+  --gray-900: #111827;   /* primary text */
+
+  /* ---------- Palette: primary ("Fechtgrün" — deep petrol) -- */
+  /* Distinctive, utilitarian, harmonises with the green condition
+     family. Tailwind blue-* is kept below for compatibility but is
+     no longer the brand primary.                                  */
+  --primary-50:  #ecf6f7;
+  --primary-100: #cfe7ea;
+  --primary-200: #9bcfd5;
+  --primary-300: #5fa9b3;
+  --primary-500: #1b7280;
+  --primary-600: #0e5260;   /* primary action */
+  --primary-700: #0a3f4b;   /* primary hover */
+  --primary-800: #082f37;
+
+  /* ---------- Palette: legacy blue (still used for info accents) -- */
+  --blue-50:  #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-500: #3b82f6;
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+  --blue-800: #1e40af;
+
+  /* ---------- Palette: destructive (Tailwind `red`) --------- */
+  --red-50:  #fef2f2;    /* error surface */
+  --red-300: #fca5a5;    /* error border */
+  --red-600: #dc2626;    /* error text */
+  --red-700: #b91c1c;
+
+  /* ---------- Condition states (domain) --------------------- */
+  /* From items/models.py Item.Condition — labels stay German.  */
+  --condition-new:        #15803d;  /* "Neu"        — green-700 */
+  --condition-new-bg:     #dcfce7;
+  --condition-good:       #166534;  /* "Gut"        — green-800 */
+  --condition-good-bg:    #d1fae5;
+  --condition-fair:       #a16207;  /* "Akzeptabel" — amber-700 */
+  --condition-fair-bg:    #fef3c7;
+  --condition-poor:       #b91c1c;  /* "Schlecht"   — red-700 */
+  --condition-poor-bg:    #fee2e2;
+
+  /* ---------- Loan states (domain) -------------------------- */
+  --loan-active:    var(--primary-700);
+  --loan-active-bg: var(--primary-50);
+  --loan-returned:  #4b5563;        /* gray-600 */
+  --loan-overdue:   #b91c1c;        /* red-700 */
+
+  /* ---------- Semantic: surfaces ---------------------------- */
+  --bg-page:        var(--gray-50);
+  --bg-surface:     #ffffff;        /* cards, nav, dialogs */
+  --bg-input:       #ffffff;
+  --bg-muted:       var(--gray-100);
+  --bg-error:       var(--red-50);
+
+  /* ---------- Semantic: text -------------------------------- */
+  --fg-default:     var(--gray-900);
+  --fg-muted:       var(--gray-700);
+  --fg-subtle:      var(--gray-600);
+  --fg-on-primary:  #ffffff;
+  --fg-error:       var(--red-600);
+  --fg-link:        var(--primary-700);
+
+  /* ---------- Semantic: lines & focus ----------------------- */
+  --border-hairline: var(--gray-200);
+  --border-input:    var(--gray-300);
+  --border-strong:   var(--gray-900);    /* canonical alias pill border */
+  --border-error:    var(--red-300);
+  --focus-ring:      var(--primary-500);
+
+  /* ---------- Semantic: interactive ------------------------- */
+  --action-primary:        var(--primary-600);
+  --action-primary-hover:  var(--primary-700);
+
+  /* ============================================================
+     TOUCH & GYM ERGONOMICS
+     The product is used at the cabinet, often with gear in one
+     hand and a phone in the other. Hit targets must be large
+     enough to be tapped without looking. These are the floor.
+     ============================================================ */
+
+  --touch-target-min:    44px;   /* WCAG / Apple HIG minimum */
+  --touch-target-comfy:  56px;   /* default for primary actions */
+  --touch-target-hero:   72px;   /* one-handed actions: scan, mark found */
+
+  /* ============================================================
+     TYPE
+     The app uses Tailwind's default sans stack (system fonts).
+     We keep that intentional minimalism — no brand display
+     face, no custom webfont. If a designer needs a touch more
+     character, Inter Tight is the suggested optional swap and
+     is loaded via fonts/inter-tight.css when present.
+     ============================================================ */
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+               Roboto, "Helvetica Neue", Arial, "Noto Sans",
+               sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas,
+               "Liberation Mono", monospace;
+
+  /* Type scale — tuned for arm's-length reading on a phone in
+     a busy gym. Body is one notch larger than the original
+     Tailwind defaults; headings stay readable from a step back. */
+  --fs-xs:    0.8125rem;  /* 13px — helper / errors (min) */
+  --fs-sm:    0.9375rem;  /* 15px — labels, nav links */
+  --fs-base:  1.0625rem;  /* 17px — body */
+  --fs-lg:    1.25rem;    /* 20px — nav brand */
+  --fs-xl:    1.5rem;
+  --fs-2xl:   1.875rem;   /* 30px — h1 on form pages */
+  --fs-3xl:   2.5rem;     /* 40px — h1 on item detail */
+  --fs-4xl:   3rem;
+
+  --lh-tight:  1.15;
+  --lh-snug:   1.3;
+  --lh-normal: 1.5;
+  --lh-relaxed: 1.625;
+
+  --fw-normal:    400;
+  --fw-medium:    500;
+  --fw-semibold:  600;
+  --fw-bold:      700;
+
+  /* Tracking — Tailwind `tracking-wide` is used once
+     (item_detail.html section label, uppercase). */
+  --tracking-wide: 0.025em;
+
+  /* ============================================================
+     SHAPE & SPACE
+     ============================================================ */
+
+  --radius-sm: 0.25rem;        /* Tailwind `rounded` default */
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-pill: 999px;
+
+  --shadow-none: none;
+  --shadow-sm:   0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* Layout — base.html uses max-w-3xl with px-4. */
+  --container-max: 48rem;   /* 768px — Tailwind max-w-3xl */
+  --container-px:  1rem;
+}
+
+/* ============================================================
+   Semantic / element-level defaults
+   Use these directly on elements (h1, p, .input, .btn) so the
+   raw Tailwind hex values don't have to be inlined every time.
+   ============================================================ */
+
+html, body {
+  font-family: var(--font-sans);
+  color: var(--fg-default);
+  background: var(--bg-page);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1 {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.005em;
+}
+h1.display {           /* item_detail.html uses text-3xl */
+  font-size: var(--fs-3xl);
+}
+h2 {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--fg-subtle);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+p { color: var(--fg-default); }
+small, .text-helper {
+  font-size: var(--fs-sm);
+  color: var(--fg-subtle);
+}
+code, kbd, .alias-code {
+  font-family: var(--font-mono);
+  letter-spacing: 0.01em;
+}
+
+a {
+  color: var(--fg-link);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+/* Form inputs — sized for gym ergonomics: large hit target,
+   heavier border, large readable type. */
+.input, input[type="text"], input[type="email"], input[type="password"],
+input[type="search"], select, textarea {
+  display: block;
+  width: 100%;
+  min-height: var(--touch-target-comfy);
+  background: var(--bg-input);
+  border: 2px solid var(--border-input);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  font: inherit;
+  font-size: var(--fs-base);
+  color: inherit;
+}
+.input:focus, input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary-600);
+  box-shadow: 0 0 0 3px rgba(14, 82, 96, 0.22);
+}
+
+/* Buttons — gym-mode primary: 56px tall by default, 72px when
+   marked .hero. Heavy weight, generous padding. */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  background: var(--action-primary);
+  color: var(--fg-on-primary);
+  min-height: var(--touch-target-comfy);
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-md);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  border: 0;
+  cursor: pointer;
+}
+.btn-primary:hover { background: var(--action-primary-hover); }
+.btn-primary.hero {
+  min-height: var(--touch-target-hero);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  padding: 0 var(--space-8);
+}
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  background: var(--bg-surface);
+  color: var(--fg-default);
+  min-height: var(--touch-target-comfy);
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-md);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-semibold);
+  border: 2px solid var(--border-strong);
+  cursor: pointer;
+}
+.btn-secondary:hover { background: var(--gray-100); }
+
+.btn-link {
+  background: transparent;
+  border: 0;
+  color: var(--fg-link);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  padding: 0;
+}
+.btn-link:hover { text-decoration: underline; }
+
+/* Error surface — used on form-level errors */
+.error-surface {
+  background: var(--bg-error);
+  border: 1px solid var(--border-error);
+  color: var(--red-700);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css">
+<style>
+  .row { display:flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; }
+  .stack { display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
+  .lbl { font-family: ui-monospace, monospace; font-size: 10px; color:#6b7280; }
+  .btn-min { min-height:44px; padding: 0 18px; background:white; border: 2px solid #111827; color:#111827; border-radius:6px; font-weight:600; font-size:15px; font-family: inherit; }
+  .btn-comfy { min-height:56px; padding: 0 24px; background:#0e5260; color:white; border:0; border-radius:6px; font-weight:600; font-size:17px; font-family: inherit; }
+  .btn-hero { min-height:72px; padding: 0 32px; background:#0e5260; color:white; border:0; border-radius:6px; font-weight:700; font-size:20px; font-family: inherit; letter-spacing: 0.005em; }
+  .ruler { background: rgba(14,82,96,0.08); border: 1px dashed rgba(14,82,96,0.4); }
+</style></head>
+<body>
+<div class="card">
+  <div class="row">
+    <div class="stack">
+      <div class="ruler" style="height:44px; width:140px; display:flex; align-items:center; justify-content:center">
+        <button class="btn-min">Suchen</button>
+      </div>
+      <div class="lbl">44px · floor</div>
+    </div>
+    <div class="stack">
+      <div class="ruler" style="height:56px; width:160px; display:flex; align-items:center; justify-content:center">
+        <button class="btn-comfy">Anlegen</button>
+      </div>
+      <div class="lbl">56px · default primary</div>
+    </div>
+    <div class="stack">
+      <div class="ruler" style="height:72px; width:200px; display:flex; align-items:center; justify-content:center">
+        <button class="btn-hero">Ausleihen</button>
+      </div>
+      <div class="lbl">72px · hero (one-hand)</div>
+    </div>
+  </div>
+  <div class="token-label">Gym-mode floors: 44 / 56 / 72. Never below 44.</div>
+</div>
+</body></html>

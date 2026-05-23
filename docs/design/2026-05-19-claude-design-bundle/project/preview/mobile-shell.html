@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css">
+<style>
+  body { background: #f9fafb; }
+  .card { padding: 18px 22px; gap: 14px; }
+  .stage {
+    display: flex; flex-direction: column; gap: 0;
+    background: white; border: 2px solid #e5e7eb; border-radius: 10px;
+    overflow: hidden; align-self: flex-start;
+    width: 380px; max-width: 100%;
+  }
+  .head {
+    padding: 10px 14px; border-bottom: 2px solid #e5e7eb;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { font-weight: 700; font-size: 17px; }
+  .avatar {
+    width: 36px; height: 36px; border-radius: 999px;
+    background: #0e5260; color: white; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 13px;
+  }
+  .body { padding: 18px 16px; min-height: 80px; color: #6b7280; font-size: 13px; font-style: italic; }
+  .tabbar {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 2px solid #e5e7eb;
+  }
+  .tab {
+    border: 0; background: transparent;
+    border-top: 3px solid transparent;
+    padding: 8px 4px 10px;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    font: inherit; cursor: pointer; min-height: 64px;
+    color: #6b7280;
+  }
+  .tab.is-active { color: #111827; border-top-color: #111827; }
+  .tab svg { width: 24px; height: 24px; }
+  .tab .lbl { font-size: 12px; font-weight: 800; letter-spacing: 0.02em; }
+  .row { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+</style></head>
+<body>
+<div class="card">
+  <div class="row">
+    <div class="stage">
+      <div class="head">
+        <span class="brand">Fechten-Inventar</span>
+        <span class="avatar">ML</span>
+      </div>
+      <div class="body">… Inhalt …</div>
+      <div class="tabbar">
+        <button class="tab">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="16" y1="16" x2="21" y2="21"/></svg>
+          <span class="lbl">Suchen</span>
+        </button>
+        <button class="tab is-active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9 L 8 5 L 8 8 H 18 V 10 H 8 V 13 Z"/><path d="M20 15 L 16 19 L 16 16 H 6 V 14 H 16 V 11 Z"/></svg>
+          <span class="lbl">Verleih</span>
+        </button>
+        <button class="tab">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span class="lbl">Hinzufügen</span>
+        </button>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:8px; font-size: 13px; color:#374151; max-width: 240px;">
+      <div><strong>Top:</strong> Brand + Avatar (Avatar = tap to logout)</div>
+      <div><strong>Bottom:</strong> 3 fixed tabs, ~64 px each, 3 px Top-Border markiert aktiv</div>
+      <div><strong>Safe-area:</strong> <code style="font-family: ui-monospace, monospace; font-size: 11px;">env(safe-area-inset-bottom)</code> Padding für Home-Indicator</div>
+    </div>
+  </div>
+</div>
+</body></html>

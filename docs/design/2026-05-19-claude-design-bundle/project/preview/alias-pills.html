@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css">
+<style>
+  .alias-row { display:flex; gap: 8px; flex-wrap: wrap; font-family: ui-monospace, monospace; font-size: 17px; }
+  .pill {
+    border: 2px solid #d1d5db; background: white;
+    padding: 8px 14px; border-radius: 4px;
+    color: #111827; font-weight: 500;
+  }
+  .pill.canonical {
+    background: #111827; color: white;
+    border-color: #111827; font-weight: 700;
+  }
+  .label { font-size: 13px; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; }
+  .group { display:flex; flex-direction:column; gap:10px; }
+</style></head>
+<body>
+<div class="card">
+  <div class="group">
+    <div class="label">Codes</div>
+    <div class="alias-row">
+      <div class="pill canonical">W-12 ★</div>
+      <div class="pill">WAFFE-12</div>
+      <div class="pill">FLORETT-S-02</div>
+      <div class="pill">F-02</div>
+    </div>
+  </div>
+  <div class="token-label">
+    Canonical alias = filled gray-900 chip with white text + ★. Stronger than the original
+    border-only treatment — readable across the room.
+  </div>
+</div>
+</body></html>

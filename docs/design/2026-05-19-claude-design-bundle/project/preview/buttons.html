@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css">
+<style>
+  .row { display:flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .stack { display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
+  .lbl { font-family: ui-monospace, monospace; font-size: 10px; color:#6b7280; }
+
+  .btn-primary {
+    background:#0e5260; color:white; border:0; border-radius:6px;
+    min-height: 56px; padding: 0 24px; font-size: 17px; font-weight: 600;
+    cursor: pointer; font-family: inherit;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .btn-primary:hover, .btn-primary.hover { background:#0a3f4b; }
+  .btn-primary[disabled] { background:#5fa9b3; cursor: not-allowed; }
+  .btn-primary.hero { min-height: 72px; font-size: 20px; font-weight: 700; padding: 0 32px; }
+
+  .btn-secondary {
+    background:white; color:#111827; border: 2px solid #111827; border-radius:6px;
+    min-height: 56px; padding: 0 24px; font-size: 17px; font-weight: 600;
+    cursor: pointer; font-family: inherit;
+  }
+  .btn-secondary.danger { border-color:#dc2626; color:#b91c1c; }
+
+  .btn-link {
+    background:transparent; border:0; color:#0a3f4b; font-size:15px; padding: 8px 0;
+    cursor:pointer; font-family: inherit; font-weight: 600;
+  }
+</style></head>
+<body>
+<div class="card">
+  <div class="row">
+    <div class="stack"><button class="btn-primary hero">Ausleihen</button><div class="lbl">primary · hero · 72px</div></div>
+    <div class="stack"><button class="btn-primary">Anlegen</button><div class="lbl">primary · 56px</div></div>
+    <div class="stack"><button class="btn-secondary">Abbrechen</button><div class="lbl">secondary</div></div>
+    <div class="stack"><button class="btn-secondary danger">Löschen</button><div class="lbl">secondary · danger</div></div>
+  </div>
+  <div class="row">
+    <div class="stack"><button class="btn-primary hover">Anlegen</button><div class="lbl">hover</div></div>
+    <div class="stack"><button class="btn-primary" disabled>Anlegen</button><div class="lbl">disabled</div></div>
+    <div class="stack"><button class="btn-link">+ Weiteren Code hinzufügen</button><div class="lbl">inline add</div></div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css">
+<style>
+  body { background: #f9fafb; }
+  .card { background: transparent; padding: 16px 22px; gap: 14px; }
+  .col { display:flex; flex-direction: column; gap: 6px; }
+  .input {
+    font: inherit; font-family: ui-monospace, monospace; font-weight:700; letter-spacing: 0.05em;
+    font-size: 22px; min-height: 52px; padding: 0 16px;
+    border:2px solid #0e5260; border-radius:6px; background: white;
+    box-shadow: 0 0 0 3px rgba(14,82,96,0.22); outline:none;
+    text-transform: uppercase; width: 90px; text-align: center;
+  }
+  .cap {
+    font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+    color: #6b7280; font-weight: 700;
+  }
+  .counter-large {
+    display: flex; flex-direction: column; align-items: center; padding: 18px 16px;
+    background: white; border: 2px dashed #d1d5db; border-radius: 6px; min-width: 200px;
+  }
+  .counter-num { font-size: 48px; font-weight: 800; line-height: 1; color: #111827; font-variant-numeric: tabular-nums; }
+  .counter-cap { margin-top: 4px; font-size: 11px; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  .stage { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; }
+
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .tile {
+    background: white; border: 2px solid #111827; border-radius: 6px;
+    padding: 12px 8px 10px; display:flex; flex-direction: column;
+    align-items: center; gap: 4px; min-height: 90px; cursor: pointer;
+    font-family: inherit;
+  }
+  .tile .ic { width: 32px; height: 32px; color: #111827; }
+  .tile .cat { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #6b7280; }
+  .tile .code { font-family: ui-monospace, monospace; font-size: 16px; font-weight: 800; }
+  .arrow {
+    font-family: ui-monospace, monospace; font-size: 12px; color: #6b7280;
+    text-align: center; padding: 4px 0; font-weight: 700; letter-spacing: 0.04em;
+  }
+</style></head>
+<body>
+<div class="card">
+  <div class="stage">
+    <div class="col"><span class="cap">tippt „9"</span><input class="input" value="9" readonly></div>
+    <div class="counter-large">
+      <span class="counter-num">30</span>
+      <span class="counter-cap">Materialien · weiter tippen</span>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="col"><span class="cap">tippt „96"</span><input class="input" value="96" readonly></div>
+    <div class="counter-large">
+      <span class="counter-num">10</span>
+      <span class="counter-cap">Materialien · weiter tippen</span>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="col"><span class="cap">tippt „96/3"</span><input class="input" value="96/3" readonly></div>
+    <div class="tiles">
+      <button class="tile">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6 L 9 5 L 12 8 L 15 5 L 19 6 L 20 11 L 17 11 L 17 19 L 7 19 L 7 11 L 4 11 Z"/></svg>
+        <span class="cat">Jacke</span><span class="code">J-96/3</span>
+      </button>
+      <button class="tile">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4 H 18 L 17 13 L 15 20 L 12 20 L 12 13 L 11 13 L 11 20 L 8 20 L 7 13 Z"/></svg>
+        <span class="cat">Hose</span><span class="code">H-96/3</span>
+      </button>
+      <button class="tile">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4 H 18 L 17 13 L 15 20 L 12 20 L 12 13 L 11 13 L 11 20 L 8 20 L 7 13 Z"/></svg>
+        <span class="cat">Hose</span><span class="code">H-96/13</span>
+      </button>
+    </div>
+  </div>
+  <div class="token-label">Über 6 Treffer → nur Zahl. Ab 6 oder weniger → Kacheln mit Kategorie-Symbol + Code zum direkten Antippen.</div>
+</div>
+</body></html>

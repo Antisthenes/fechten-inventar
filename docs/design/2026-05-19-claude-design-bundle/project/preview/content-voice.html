@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css">
+<style>
+  .row { display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .col { display:flex; flex-direction:column; gap:8px; }
+  .ttl { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color:#6b7280; font-weight: 700; }
+  .ex { background:#f9fafb; border:1px solid #e5e7eb; border-radius:4px; padding: 10px 12px; font-size: 13px; color: #111827; line-height: 1.45; }
+  .ex.good { border-color: #15803d; background: #f0fdf4; }
+  .ex.ok   { border-color: #5fa9b3; background: #ecf6f7; color: #0a3f4b; }
+  .ex.bad  { border-color: #fca5a5; background: #fef2f2; color: #b91c1c; text-decoration: line-through; text-decoration-color: rgba(185,28,28,0.55); }
+  .tag {
+    display:inline-block; font-family: ui-monospace, monospace; font-size: 9px;
+    padding: 1px 6px; border-radius: 999px; margin-right: 6px; font-weight: 700;
+    letter-spacing: 0.04em; vertical-align: 1px;
+  }
+  .tag.good { background:#15803d; color:white; }
+  .tag.ok   { background:#0e5260; color:white; }
+  .tag.bad  { background:#b91c1c; color:white; }
+</style></head>
+<body>
+<div class="card">
+  <div class="row">
+    <div class="col">
+      <div class="ttl">Domain word — "Material" first</div>
+      <div class="ex good"><span class="tag good">JA</span>Material hinzufügen</div>
+      <div class="ex ok"><span class="tag ok">OK</span>Gegenstand öffnen</div>
+      <div class="ex bad"><span class="tag bad">NEIN</span>Neues Item anlegen</div>
+    </div>
+    <div class="col">
+      <div class="ttl">Voice — "du", informal</div>
+      <div class="ex good"><span class="tag good">JA</span>Noch kein Konto? Registrieren</div>
+      <div class="ex bad"><span class="tag bad">NEIN</span>Sie haben noch kein Konto?</div>
+    </div>
+    <div class="col">
+      <div class="ttl">Errors — direkt, ohne Entschuldigung</div>
+      <div class="ex good"><span class="tag good">JA</span>Kein Material mit diesem Code gefunden.</div>
+      <div class="ex bad"><span class="tag bad">NEIN</span>Leider konnten wir das Item nicht…</div>
+    </div>
+    <div class="col">
+      <div class="ttl">Actions — Verb als Beschriftung</div>
+      <div class="ex good"><span class="tag good">JA</span>Hinzufügen · Suchen · Ausleihen</div>
+      <div class="ex bad"><span class="tag bad">NEIN</span>Jetzt etwas Neues erstellen →</div>
+    </div>
+  </div>
+  <div class="token-label" style="border-top: 1px solid #e5e7eb; padding-top: 10px">
+    <strong style="color:#15803d">Material</strong> = collective / unzählbar (Hauptwort der App, in Überschriften und CTAs).
+    <strong style="color:#0e5260">Gegenstand</strong> = OK für einzelne Stücke, wenn „Material" grammatisch hakt.
+    <strong style="color:#b91c1c; text-decoration: line-through">Item</strong> = nie.
+  </div>
+</div>
+</body></html>
