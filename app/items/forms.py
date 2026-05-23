@@ -7,7 +7,7 @@ from .models import Alias, Item, User
 
 INPUT_CLASSES = (
     "block w-full rounded border border-gray-300 px-3 py-2 "
-    "focus:outline-none focus:ring-2 focus:ring-blue-500"
+    "focus:outline-none focus:ring-2 focus:ring-primary-500"
 )
 
 
