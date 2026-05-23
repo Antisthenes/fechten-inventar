@@ -10,6 +10,15 @@ INPUT_CLASSES = (
     "focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-primary-500"
 )
 
+# Code inputs are hero-sized (72 px), monospace, uppercase — promoted because
+# the alias code is the identifier the user reads off a piece of gear, and on
+# a phone in a busy gym it must be the screen's clear focal point.
+CODE_INPUT_CLASSES = (
+    "block w-full rounded border-2 border-gray-300 px-4 min-h-touch-hero "
+    "font-mono text-2xl font-semibold tracking-wider uppercase "
+    "focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-primary-500"
+)
+
 
 class ItemForm(forms.ModelForm):
     class Meta:
@@ -141,6 +150,13 @@ class AliasLookupForm(forms.Form):
         max_length=64,
         label="Code",
         widget=forms.TextInput(
-            attrs={"class": INPUT_CLASSES, "autofocus": "autofocus"}
+            attrs={
+                "class": CODE_INPUT_CLASSES,
+                "autofocus": "autofocus",
+                "autocomplete": "off",
+                "autocapitalize": "characters",
+                "spellcheck": "false",
+                "inputmode": "text",
+            }
         ),
     )
