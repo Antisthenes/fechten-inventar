@@ -52,6 +52,17 @@ def test_authenticated_get_renders_form(client, user, category):
 
 
 @pytest.mark.django_db
+def test_authenticated_get_uses_material_wording(client, user, category):
+    client.force_login(user)
+    response = client.get(CREATE_URL)
+    body = response.content
+    assert b"Material hinzuf\xc3\xbcgen" in body  # heading
+    assert b">Hinzuf\xc3\xbcgen<" in body  # submit button label
+    assert b"Neues Item anlegen" not in body
+    assert b">Anlegen<" not in body
+
+
+@pytest.mark.django_db
 def test_post_single_alias_creates_item_and_redirects(client, user, category):
     client.force_login(user)
     response = client.post(CREATE_URL, _formset_payload(category, ["ABC-1"]))

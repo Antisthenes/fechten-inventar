@@ -38,7 +38,7 @@ def test_authenticated_initial_load_shows_form_no_messages(client, user):
     response = client.get(LOOKUP_URL)
     assert response.status_code == 200
     assert b'name="code"' in response.content
-    assert b"Kein Item mit diesem Code gefunden" not in response.content
+    assert b"Kein Material mit diesem Code gefunden" not in response.content
     assert b"Bitte einen Code eingeben" not in response.content
 
 
@@ -98,7 +98,7 @@ def test_unknown_code_shows_not_found_and_creates_nothing(client, user, category
     response = client.get(LOOKUP_URL, {"code": "xyz-99"})
 
     assert response.status_code == 200
-    assert b"Kein Item mit diesem Code gefunden" in response.content
+    assert b"Kein Material mit diesem Code gefunden" in response.content
     assert Item.objects.count() == items_before
     assert Alias.objects.count() == aliases_before
 

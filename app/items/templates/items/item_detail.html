@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 
-{% block title %}{% if canonical %}{{ canonical.code }}{% else %}Item #{{ item.pk }}{% endif %}{% endblock %}
+{% block title %}{% if canonical %}{{ canonical.code }}{% else %}Gegenstand #{{ item.pk }}{% endif %}{% endblock %}
 
 {% block content %}
   <article class="space-y-6">
     <header>
       <h1 class="text-3xl font-semibold">
-        {% if canonical %}{{ canonical.code }}{% else %}Item #{{ item.pk }}{% endif %}
+        {% if canonical %}{{ canonical.code }}{% else %}Gegenstand #{{ item.pk }}{% endif %}
       </h1>
     </header>
 
