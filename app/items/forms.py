@@ -6,8 +6,8 @@ from django.forms.models import BaseInlineFormSet, inlineformset_factory
 from .models import Alias, Item, User
 
 INPUT_CLASSES = (
-    "block w-full rounded border border-gray-300 px-3 py-2 "
-    "focus:outline-none focus:ring-2 focus:ring-primary-500"
+    "block w-full rounded border-2 border-gray-300 px-4 min-h-touch-comfy "
+    "focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-primary-500"
 )
 
 
@@ -131,6 +131,7 @@ class EmailAuthenticationForm(AuthenticationForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["username"].label = "E-Mail"
+        self.fields["password"].label = "Passwort"
         self.fields["username"].widget.attrs["class"] = INPUT_CLASSES
         self.fields["password"].widget.attrs["class"] = INPUT_CLASSES
 
