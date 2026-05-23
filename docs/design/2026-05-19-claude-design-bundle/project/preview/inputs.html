@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css">
+<style>
+  .field { display:flex; flex-direction:column; gap:6px; flex: 1; min-width: 0; }
+  .label { font-size: 15px; font-weight: 600; color: #111827; }
+  .input { font: inherit; font-size: 17px; padding: 12px 16px; border: 2px solid #d1d5db; border-radius:6px; background:white; outline:none; min-height: 56px; box-sizing: border-box; }
+  .input.focus { border-color:#0e5260; box-shadow: 0 0 0 3px rgba(14, 82, 96, 0.22); }
+  .input.error { border-color: #dc2626; }
+  .input.code { font-family: ui-monospace, monospace; font-size: 22px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+  .help-error { font-size: 13px; color: #dc2626; font-weight: 500; }
+  .row { display:flex; gap: 14px; }
+</style></head>
+<body>
+<div class="card">
+  <div class="field">
+    <label class="label">Code am Material</label>
+    <input class="input code focus" value="W-12">
+  </div>
+  <div class="row">
+    <div class="field">
+      <label class="label">Kategorie *</label>
+      <select class="input"><option>Florett</option></select>
+    </div>
+    <div class="field">
+      <label class="label">Größe</label>
+      <input class="input" value="M">
+    </div>
+  </div>
+  <div class="field">
+    <label class="label">Hauptbezeichnung *</label>
+    <input class="input error" value="W-12">
+    <div class="help-error">'W-12' ist bereits ein Code für Florett W-12.</div>
+  </div>
+</div>
+</body></html>

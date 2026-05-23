@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css">
+<style>
+  .conditions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .cond { padding: 12px; border-radius: 4px; display:flex; flex-direction:column; gap:8px; }
+  .cond .label { font-size: 13px; font-weight: 600; }
+  .cond .code { font-size: 10px; font-family: ui-monospace, monospace; opacity: 0.75; }
+  .pill { align-self:flex-start; font-size: 11px; padding: 3px 8px; border-radius: 999px; font-weight: 500; }
+</style></head>
+<body>
+<div class="card">
+  <div class="conditions">
+    <div class="cond" style="background:#dcfce7; color:#15803d">
+      <span class="pill" style="background:#15803d; color:white">Neu</span>
+      <div class="label">Brand new</div>
+      <div class="code">new · #15803D · #DCFCE7</div>
+    </div>
+    <div class="cond" style="background:#d1fae5; color:#166534">
+      <span class="pill" style="background:#166534; color:white">Gut</span>
+      <div class="label">Good</div>
+      <div class="code">good · #166534 · #D1FAE5</div>
+    </div>
+    <div class="cond" style="background:#fef3c7; color:#a16207">
+      <span class="pill" style="background:#a16207; color:white">Akzeptabel</span>
+      <div class="label">Acceptable</div>
+      <div class="code">fair · #A16207 · #FEF3C7</div>
+    </div>
+    <div class="cond" style="background:#fee2e2; color:#b91c1c">
+      <span class="pill" style="background:#b91c1c; color:white">Schlecht</span>
+      <div class="label">Poor</div>
+      <div class="code">poor · #B91C1C · #FEE2E2</div>
+    </div>
+  </div>
+  <div class="token-label">domain · Item.Condition (Django-Modell) · Beschriftungen bleiben deutsch</div>
+</div>
+</body></html>

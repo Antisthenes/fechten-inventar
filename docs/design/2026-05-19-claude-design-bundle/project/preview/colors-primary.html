@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css">
+<style>
+  .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .grid .swatch-chip { height: 64px; }
+  .demo { display: flex; gap: 12px; align-items: center; margin-top: 4px; flex-wrap: wrap; }
+  .btn {
+    background:#0e5260; color:white; min-height: 48px;
+    font-size:15px; padding: 0 18px; border-radius:6px; border:0;
+    font-weight:600; font-family: inherit; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn:hover, .btn.hover { background:#0a3f4b; }
+  .link { color:#0a3f4b; font-size:14px; font-weight: 600; text-decoration:none; }
+  .link:hover { text-decoration:underline; }
+  .input {
+    font-size:15px; padding: 9px 13px; min-height: 44px;
+    border:2px solid #d1d5db; border-radius:6px; outline:none;
+    font-family: ui-monospace, monospace; font-weight: 600; letter-spacing: 0.04em;
+  }
+  .input.focus { border-color:#0e5260; box-shadow: 0 0 0 3px rgba(14, 82, 96, 0.22); }
+  .vs {
+    display:flex; align-items:center; gap: 10px;
+    font-family: ui-monospace, monospace; font-size: 11px; color: #6b7280;
+  }
+  .old-chip { width: 22px; height: 22px; border-radius: 4px; background:#2563eb; border:1px solid rgba(0,0,0,0.06); }
+  .new-chip { width: 22px; height: 22px; border-radius: 4px; background:#0e5260; border:1px solid rgba(0,0,0,0.06); }
+</style></head>
+<body>
+<div class="card">
+  <div class="grid">
+    <div class="swatch"><div class="swatch-chip" style="background:#ecf6f7"></div><div class="swatch-name">50</div><div class="swatch-hex">#ECF6F7</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#cfe7ea"></div><div class="swatch-name">100</div><div class="swatch-hex">#CFE7EA</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#5fa9b3"></div><div class="swatch-name">300</div><div class="swatch-hex">#5FA9B3</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#1b7280"></div><div class="swatch-name">500</div><div class="swatch-hex">#1B7280</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#0e5260"></div><div class="swatch-name" style="font-weight:700">600 · primary</div><div class="swatch-hex">#0E5260</div></div>
+    <div class="swatch"><div class="swatch-chip" style="background:#0a3f4b"></div><div class="swatch-name">700 · hover</div><div class="swatch-hex">#0A3F4B</div></div>
+  </div>
+  <div class="demo">
+    <button class="btn">Ausleihen</button>
+    <button class="btn hover">Anlegen</button>
+    <input class="input focus" value="W-12" readonly>
+    <a class="link" href="#">Bereits ein Konto? Anmelden</a>
+  </div>
+  <div class="vs">
+    <span class="old-chip"></span> Tailwind blue-600 <span style="margin: 0 4px">→</span>
+    <span class="new-chip"></span> <strong style="color:#0e5260">Fechtgrün</strong> — petrol teal, picked to stand apart from default-stack UIs.
+  </div>
+</div>
+</body></html>

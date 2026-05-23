@@ -1,28 +1,32 @@
 {% extends "base.html" %}
 
-{% block title %}Item suchen{% endblock %}
+{% block title %}Material suchen{% endblock %}
 
 {% block content %}
-  <h1 class="text-2xl font-semibold mb-6">Item suchen</h1>
+  <h1 class="text-2xl font-semibold mb-6">Material suchen</h1>
 
-  <form method="get" class="space-y-3" novalidate>
+  <form method="get" class="space-y-4" novalidate>
     <div>
-      <label for="{{ form.code.id_for_label }}" class="block text-sm font-medium mb-1">
+      <label for="{{ form.code.id_for_label }}" class="block text-sm font-semibold mb-2">
         {{ form.code.label }}
       </label>
       {{ form.code }}
     </div>
 
     {% if empty_submission %}
-      <p class="text-sm text-red-600">Bitte einen Code eingeben.</p>
+      <div class="rounded border-2 border-red-300 bg-red-50 px-4 py-3 text-red-700 font-medium">
+        Bitte einen Code eingeben.
+      </div>
     {% endif %}
 
     {% if not_found %}
-      <p class="text-sm text-red-600">Kein Item mit diesem Code gefunden.</p>
+      <div class="rounded border-2 border-red-300 bg-red-50 px-4 py-3 text-red-700 font-medium">
+        Kein Material mit diesem Code gefunden.
+      </div>
     {% endif %}
 
     <button type="submit"
-            class="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">
+            class="rounded bg-primary-600 px-8 min-h-touch-hero text-lg font-bold text-white hover:bg-primary-700 w-full sm:w-auto">
       Suchen
     </button>
   </form>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css">
+<style>
+  .sans { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+  .row { display:flex; align-items:baseline; gap:18px; margin-bottom:8px; }
+  .demo { font-size: 22px; color: #111827; }
+  .alias { font-size: 22px; color: #111827; letter-spacing: 0.01em; }
+  .lbl { font-family: ui-monospace, monospace; font-size: 11px; color: #6b7280; min-width: 120px; }
+  .stack { font-family: ui-monospace, monospace; font-size: 10px; color: #6b7280; line-height: 1.5; }
+</style></head>
+<body>
+<div class="card">
+  <div class="row">
+    <div class="lbl">--font-sans</div>
+    <div class="demo sans">Fechten-Inventar · Anmelden · Hinzufügen</div>
+  </div>
+  <div class="stack">ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif</div>
+  <div class="row" style="margin-top:8px">
+    <div class="lbl">--font-mono</div>
+    <div class="alias mono">W-12 · MASK-K1 · FOIL-S03</div>
+  </div>
+  <div class="stack">ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace</div>
+  <div class="token-label" style="margin-top:6px">No webfont in the source — system fonts only. Mono reserved for alias codes.</div>
+</div>
+</body></html>

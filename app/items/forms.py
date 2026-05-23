@@ -6,8 +6,17 @@ from django.forms.models import BaseInlineFormSet, inlineformset_factory
 from .models import Alias, Item, User
 
 INPUT_CLASSES = (
-    "block w-full rounded border border-gray-300 px-3 py-2 "
-    "focus:outline-none focus:ring-2 focus:ring-blue-500"
+    "block w-full rounded border-2 border-gray-300 px-4 min-h-touch-comfy "
+    "focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-primary-500"
+)
+
+# Code inputs are hero-sized (72 px), monospace, uppercase — promoted because
+# the alias code is the identifier the user reads off a piece of gear, and on
+# a phone in a busy gym it must be the screen's clear focal point.
+CODE_INPUT_CLASSES = (
+    "block w-full rounded border-2 border-gray-300 px-4 min-h-touch-hero "
+    "font-mono text-2xl font-semibold tracking-wider uppercase "
+    "focus:outline-none focus:border-primary-600 focus:ring-2 focus:ring-primary-500"
 )
 
 
@@ -15,6 +24,12 @@ class ItemForm(forms.ModelForm):
     class Meta:
         model = Item
         fields = ["category", "size", "condition", "notes"]
+        labels = {
+            "category": "Kategorie",
+            "size": "Größe",
+            "condition": "Zustand",
+            "notes": "Notizen",
+        }
         widgets = {
             "category": forms.Select(attrs={"class": INPUT_CLASSES}),
             "size": forms.TextInput(attrs={"class": INPUT_CLASSES}),
@@ -131,6 +146,7 @@ class EmailAuthenticationForm(AuthenticationForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["username"].label = "E-Mail"
+        self.fields["password"].label = "Passwort"
         self.fields["username"].widget.attrs["class"] = INPUT_CLASSES
         self.fields["password"].widget.attrs["class"] = INPUT_CLASSES
 
@@ -140,6 +156,13 @@ class AliasLookupForm(forms.Form):
         max_length=64,
         label="Code",
         widget=forms.TextInput(
-            attrs={"class": INPUT_CLASSES, "autofocus": "autofocus"}
+            attrs={
+                "class": CODE_INPUT_CLASSES,
+                "autofocus": "autofocus",
+                "autocomplete": "off",
+                "autocapitalize": "characters",
+                "spellcheck": "false",
+                "inputmode": "text",
+            }
         ),
     )

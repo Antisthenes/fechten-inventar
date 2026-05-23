@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css">
+<style>
+  body { background: white; }
+  .card { background: white; }
+  .row { display:flex; align-items:center; gap: 28px; flex-wrap: wrap; }
+  .lockup { display:flex; align-items:center; gap: 10px; }
+  .wordmark { font-size: 22px; font-weight: 600; color: #111827; letter-spacing: -0.005em; }
+  .mark {
+    width: 32px; height: 32px; border-radius: 6px; background: #2563eb;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .mark svg { display:block; }
+  .meta { font-family: ui-monospace, monospace; font-size: 11px; color: #6b7280; }
+  .dark .wordmark { color: white; }
+  .dark { background: #111827; padding: 14px 18px; border-radius: 4px; }
+</style></head>
+<body>
+<div class="card">
+  <div class="row">
+    <div class="lockup">
+      <div class="wordmark">Fechten-Inventar</div>
+    </div>
+    <div class="meta">canonical wordmark — text only, as in the live nav</div>
+  </div>
+  <div class="row">
+    <div class="lockup">
+      <div class="mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.75" stroke-linecap="round">
+          <line x1="4" y1="4" x2="20" y2="20"/>
+          <line x1="20" y1="4" x2="4" y2="20"/>
+          <circle cx="4" cy="4" r="1.5" fill="white" stroke="none"/>
+          <circle cx="20" cy="4" r="1.5" fill="white" stroke="none"/>
+          <circle cx="4" cy="20" r="1.5" fill="white" stroke="none"/>
+          <circle cx="20" cy="20" r="1.5" fill="white" stroke="none"/>
+        </svg>
+      </div>
+      <div class="wordmark">Fechten-Inventar</div>
+    </div>
+    <div class="lockup dark">
+      <div class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.75" stroke-linecap="round"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/><circle cx="4" cy="4" r="1.5" fill="white" stroke="none"/><circle cx="20" cy="4" r="1.5" fill="white" stroke="none"/><circle cx="4" cy="20" r="1.5" fill="white" stroke="none"/><circle cx="20" cy="20" r="1.5" fill="white" stroke="none"/></svg></div>
+      <div class="wordmark">Fechten-Inventar</div>
+    </div>
+  </div>
+  <div class="meta">Mark is a proposal — crossed foils, blue-600 square. No logo exists in the source.</div>
+</div>
+</body></html>

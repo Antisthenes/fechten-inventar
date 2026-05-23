@@ -4,12 +4,12 @@
 
 {% block content %}
   <div class="space-y-4">
-    <h1 class="text-2xl font-semibold">Item nicht gefunden</h1>
+    <h1 class="text-2xl font-semibold">Gegenstand nicht gefunden</h1>
     <p class="text-gray-700">
-      Das gesuchte Item existiert nicht oder wurde entfernt.
+      Der gesuchte Gegenstand existiert nicht oder wurde entfernt.
     </p>
     <p>
-      <a href="{% url 'item_lookup' %}" class="text-blue-600 hover:underline">Zur Suche</a>
+      <a href="{% url 'item_lookup' %}" class="text-primary-600 hover:underline">Zur Suche</a>
     </p>
   </div>
 {% endblock %}

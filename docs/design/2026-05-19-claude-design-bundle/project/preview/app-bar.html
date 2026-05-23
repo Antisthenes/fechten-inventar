@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css">
+<style>
+  body { background: #f9fafb; }
+  .card { background: transparent; padding: 0; gap: 0; }
+  .bar {
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .inner {
+    max-width: 100%;
+    padding: 12px 22px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand {
+    font-size: 18px; font-weight: 600; color: #111827;
+    text-decoration: none;
+  }
+  .nav {
+    display:flex; gap: 16px; align-items: center; font-size: 14px;
+  }
+  .nav a, .nav button {
+    color: #111827; text-decoration: none; background:none; border:0;
+    font: inherit; cursor:pointer; padding: 0;
+  }
+  .nav a:hover, .nav button:hover { text-decoration: underline; }
+  .meta { padding: 12px 22px; font-family: ui-monospace, monospace; font-size: 11px; color: #6b7280; }
+</style></head>
+<body>
+<div class="card">
+  <div class="bar">
+    <div class="inner">
+      <a class="brand" href="#">Fechten-Inventar</a>
+      <div class="nav">
+        <a href="#">Suchen</a>
+        <a href="#">Hinzufügen</a>
+        <button>Abmelden</button>
+      </div>
+    </div>
+  </div>
+  <div class="meta">border-b gray-200 · bg white · max-w-3xl · text-lg/600 brand</div>
+</div>
+</body></html>

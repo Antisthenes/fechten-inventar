@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}{% if canonical %}{{ canonical.code }}{% else %}Item #{{ item.pk }}{% endif %}{% endblock %}
+
+{% block content %}
+  <article class="space-y-6">
+    <header>
+      <h1 class="text-3xl font-semibold">
+        {% if canonical %}{{ canonical.code }}{% else %}Item #{{ item.pk }}{% endif %}
+      </h1>
+    </header>
+
+    <section>
+      <h2 class="text-sm font-medium text-gray-600 uppercase tracking-wide">Codes</h2>
+      <ul class="mt-2 flex flex-wrap gap-2">
+        {% for alias in aliases %}
+          <li class="rounded border border-gray-300 bg-white px-2 py-1 text-sm{% if alias.is_canonical %} font-semibold border-gray-900{% endif %}">
+            {{ alias.code }}{% if alias.is_canonical %} ★{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <dl class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div>
+        <dt class="text-sm font-medium text-gray-600">Kategorie</dt>
+        <dd class="mt-1">{{ item.category.name }}</dd>
+      </div>
+      <div>
+        <dt class="text-sm font-medium text-gray-600">Größe</dt>
+        <dd class="mt-1">{{ item.size|default:"—" }}</dd>
+      </div>
+      <div>
+        <dt class="text-sm font-medium text-gray-600">Zustand</dt>
+        <dd class="mt-1">{{ item.get_condition_display }}</dd>
+      </div>
+      <div>
+        <dt class="text-sm font-medium text-gray-600">Notizen</dt>
+        <dd class="mt-1 whitespace-pre-line">{{ item.notes|default:"—" }}</dd>
+      </div>
+    </dl>
+  </article>
+{% endblock %}

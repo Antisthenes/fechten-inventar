@@ -3,29 +3,55 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>{% block title %}Fechten-Inventar{% endblock %}</title>
   {% tailwind_css %}
   <script src="https://unpkg.com/htmx.org@1.9.12" defer></script>
 </head>
-<body class="min-h-screen bg-gray-50 text-gray-900">
-  <header class="border-b border-gray-200 bg-white">
-    <nav class="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
-      <a href="{% url 'item_lookup' %}" class="text-lg font-semibold">Fechten-Inventar</a>
-      {% if user.is_authenticated %}
-        <div class="flex items-center gap-4 text-sm">
-          <a href="{% url 'item_lookup' %}" class="hover:underline">Suchen</a>
-          <a href="{% url 'item_create' %}" class="hover:underline">Hinzufügen</a>
-          <form method="post" action="{% url 'logout' %}" class="inline">
+<body class="bg-gray-50 text-gray-900">
+  <div class="fi-root">
+    <header class="fi-appbar">
+      <div class="fi-appbar-inner">
+        <a href="{% url 'item_lookup' %}" class="fi-brand">Fechten-Inventar</a>
+        {% if user.is_authenticated %}
+          <form method="post" action="{% url 'logout' %}">
             {% csrf_token %}
-            <button type="submit" class="hover:underline">Abmelden</button>
+            <button type="submit" class="fi-avatar-btn" aria-label="Abmelden" title="Abmelden">
+              {% if user.first_name or user.last_name %}{{ user.first_name|slice:":1"|upper }}{{ user.last_name|slice:":1"|upper }}{% else %}{{ user.email|slice:":1"|upper }}{% endif %}
+            </button>
           </form>
-        </div>
-      {% endif %}
-    </nav>
-  </header>
-  <main class="mx-auto max-w-3xl px-4 py-8">
-    {% block content %}{% endblock %}
-  </main>
+        {% endif %}
+      </div>
+    </header>
+
+    <main class="fi-main">
+      {% block content %}{% endblock %}
+    </main>
+
+    {% comment %}
+      Sticky-action slot. Child templates fill this with a single
+      <div class="fi-sticky-action"><div class="fi-sticky-action-inner">...
+      containing one hero CTA. When the block is empty, no element is
+      rendered and main's bottom padding stays at the tab-bar baseline.
+    {% endcomment %}
+    {% block sticky_action %}{% endblock %}
+
+    {% if user.is_authenticated %}
+      {% with active=request.resolver_match.url_name %}
+        <nav class="fi-tabbar" aria-label="Hauptnavigation">
+          <a href="{% url 'item_lookup' %}"
+             class="fi-tab-btn{% if active == 'item_lookup' %} is-active{% endif %}"
+             {% if active == 'item_lookup' %}aria-current="page"{% endif %}>
+            Suchen
+          </a>
+          <a href="{% url 'item_create' %}"
+             class="fi-tab-btn{% if active == 'item_create' %} is-active{% endif %}"
+             {% if active == 'item_create' %}aria-current="page"{% endif %}>
+            Hinzufügen
+          </a>
+        </nav>
+      {% endwith %}
+    {% endif %}
+  </div>
 </body>
 </html>

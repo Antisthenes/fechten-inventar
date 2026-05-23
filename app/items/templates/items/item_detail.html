@@ -1,12 +1,13 @@
 {% extends "base.html" %}
+{% load item_display %}
 
-{% block title %}{% if canonical %}{{ canonical.code }}{% else %}Item #{{ item.pk }}{% endif %}{% endblock %}
+{% block title %}{% if canonical %}{{ canonical.code }}{% else %}Gegenstand #{{ item.pk }}{% endif %}{% endblock %}
 
 {% block content %}
   <article class="space-y-6">
     <header>
-      <h1 class="text-3xl font-semibold">
-        {% if canonical %}{{ canonical.code }}{% else %}Item #{{ item.pk }}{% endif %}
+      <h1 class="text-3xl sm:text-[40px] font-semibold leading-tight">
+        {% if canonical %}{{ canonical.code }}{% else %}Gegenstand #{{ item.pk }}{% endif %}
       </h1>
     </header>
 
@@ -14,9 +15,15 @@
       <h2 class="text-sm font-medium text-gray-600 uppercase tracking-wide">Codes</h2>
       <ul class="mt-2 flex flex-wrap gap-2">
         {% for alias in aliases %}
-          <li class="rounded border border-gray-300 bg-white px-2 py-1 text-sm{% if alias.is_canonical %} font-semibold border-gray-900{% endif %}">
-            {{ alias.code }}{% if alias.is_canonical %} ★{% endif %}
-          </li>
+          {% if alias.is_canonical %}
+            <li class="rounded bg-gray-900 px-2 py-1 text-sm font-semibold text-white">
+              {{ alias.code }}
+            </li>
+          {% else %}
+            <li class="rounded border-2 border-gray-300 bg-white px-2 py-1 text-sm">
+              {{ alias.code }}
+            </li>
+          {% endif %}
         {% endfor %}
       </ul>
     </section>
@@ -32,7 +39,7 @@
       </div>
       <div>
         <dt class="text-sm font-medium text-gray-600">Zustand</dt>
-        <dd class="mt-1">{{ item.get_condition_display }}</dd>
+        <dd class="mt-1">{% condition_badge item.condition %}</dd>
       </div>
       <div>
         <dt class="text-sm font-medium text-gray-600">Notizen</dt>
