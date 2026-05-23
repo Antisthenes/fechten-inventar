@@ -8,3 +8,46 @@
   * the scope of this path.
   */
 @source "../../../**/*.{html,py,js}";
+
+/* Design tokens — see docs/design/2026-05-19-claude-design-bundle/project/colors_and_type.css
+   for the canonical reference. Defined here via Tailwind v4 @theme so the values become
+   first-class utility classes (bg-primary-600, min-h-touch-hero, …). */
+@theme {
+  /* Fechtgrün — brand primary. Deep petrol teal, picked to sit apart from default
+     Tailwind/Bootstrap blue while staying analogous to the green condition family. */
+  --color-primary-50: #ecf6f7;
+  --color-primary-100: #cfe7ea;
+  --color-primary-200: #9bcfd5;
+  --color-primary-300: #5fa9b3;
+  --color-primary-500: #1b7280;
+  --color-primary-600: #0e5260;
+  --color-primary-700: #0a3f4b;
+  --color-primary-800: #082f37;
+
+  /* Condition states — map onto Item.Condition (new/good/fair/poor). German labels
+     come from the model; these tokens drive the condition-badge pill. */
+  --color-condition-new: #15803d;
+  --color-condition-new-bg: #dcfce7;
+  --color-condition-good: #166534;
+  --color-condition-good-bg: #d1fae5;
+  --color-condition-fair: #a16207;
+  --color-condition-fair-bg: #fef3c7;
+  --color-condition-poor: #b91c1c;
+  --color-condition-poor-bg: #fee2e2;
+
+  /* Loan states — for the session-based Verleih (lands with T5/T6). */
+  --color-loan-active: #0a3f4b;
+  --color-loan-overdue: #b91c1c;
+  --color-loan-returned: #4b5563;
+
+  /* Touch-target floor — the product is used one-handed at the gear cabinet.
+     44 px is the WCAG/Apple HIG minimum; 56 px is the comfy default for primary
+     actions; 72 px is the hero size for one-handed actions like scan / mark found. */
+  --spacing-touch-min: 44px;
+  --spacing-touch-comfy: 56px;
+  --spacing-touch-hero: 72px;
+
+  /* Radius — buttons and inputs use --radius-md (6 px) so 56–72 px targets don't
+     read as bricks. Pinned explicitly even though it matches the Tailwind default. */
+  --radius-md: 0.375rem;
+}
